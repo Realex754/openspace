@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Scène 8 - Les Incohérences</title>
+<style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #34495e; color: #333; padding: 20px; }
+    
+    .workspace {
+        max-width: 950px;
+        margin: auto;
+        background: #2c3e50;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        position: relative;
+    }
+
+    .dialogue-box {
+        background: #ecf0f1;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        border-left: 5px solid #3498db;
+    }
+
+    #trigger-laurence { cursor: default; font-weight: bold; color: #2980b9; user-select: none; }
+
+    /* Conteneur des documents */
+    .docs-container {
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .document {
+        background: white;
+        width: 260px;
+        min-height: 320px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border-top: 15px solid #bdc3c7;
+        font-size: 0.9em;
+        transition: transform 0.3s;
+    }
+    .document:hover { transform: translateY(-5px); }
+
+    .doc-title {
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #7f8c8d;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 15px;
+        display: block;
+        font-size: 0.8em;
+    }
+
+    .cv-doc { border-top-color: #3498db; }
+    .ref-doc { border-top-color: #e67e22; }
+
+    .highlight-date {
+        background: #fff9c4;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+
+    /* Mail interne caché */
+    #hidden-mail {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 400px;
+        background: #fff;
+        border: 2px solid #3498db;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        z-index: 10;
+        padding: 20px;
+        animation: fadeIn 0.4s;
+    }
+
+    #hidden-mail h3 { margin-top: 0; color: #3498db; font-size: 1em; }
+
+    /* Indice trompeur */
+    .trompeur {
+        margin-top: 40px;
+        text-align: center;
+        color: #95a5a6;
+        font-size: 0.75em;
+        font-style: italic;
+        letter-spacing: 0.5px;
+    }
+
+    .show { display: block !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+</style>
+</head>
+<body>
+
+<div class="workspace">
+    <div id="hidden-mail">
+        <h3>📧 Mail interne - Service RH</h3>
+        <p><strong>De :</strong> Support Management<br>
+        <strong>Sujet :</strong> Historique équipe</p>
+        <p>"Attention pour vos vérifications : l’ancien manager de l'époque a changé en <strong>2021</strong>. La deuxième référence émane d'un remplaçant qui n'était peut-être pas là au départ..."</p>
+        <button onclick="toggleMail()" style="cursor:pointer">Fermer</button>
+    </div>
+
+    <div class="docs-container">
+        <div class="document cv-doc">
+            <span class="doc-title">Extrait du CV</span>
+            <p><strong>Poste :</strong> Assistant Comptable</p>
+            <p><strong>Période :</strong> <span class="highlight-date">2019 – 2022</span></p>
+            <p><strong>Entreprise :</strong> Cabinet Logis-Plus</p>
+        </div>
+
+        <div class="document ref-doc">
+            <span class="doc-title">Référence Téléphonique #1</span>
+            <p>Candidat sérieux et rigoureux.</p>
+            <p>Dates de présence confirmées :<br>
+            <span class="highlight-date">2019 – 2022</span></p>
+            <p><i>Signé : Direction Générale</i></p>
+        </div>
+
+        <div class="document ref-doc">
+            <span class="doc-title">Attestation Référence #2</span>
+            <p>Le collaborateur a quitté nos effectifs prématurément.</p>
+            <p>Date de départ enregistrée :<br>
+            <span class="highlight-date">Départ en 2020</span></p>
+            <p><i>Signé : Manager de service</i></p>
+        </div>
+    </div>
+
+    <div class="trompeur">
+        Note de synthèse : Le candidat a peut-être menti sur son CV pour masquer un trou dans son parcours.
+    </div>
+</div>
+
+<script>
+    function toggleMail() {
+        document.getElementById('hidden-mail').classList.toggle('show');
+    }
+</script>
+
+</body>
+</html>
